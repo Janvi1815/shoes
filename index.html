@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shoe Store UI</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins", Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#f8fbff;
+  scroll-behavior:smooth;
+  color:#1f2b3a;
+}
+
+/* NAVBAR */
+header{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 80px;
+  background:white;
+  box-shadow:0 5px 25px rgba(0,0,0,0.06);
+  position:sticky;
+  top:0;
+  z-index:9;
+}
+
+.logo{
+  color:#3a8dde;
+  font-size:30px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:30px;
+}
+
+nav ul li{
+  font-size:15px;
+  cursor:pointer;
+  transition:0.3s;
+  position:relative;
+  color:#4a5970;
+}
+
+nav ul li:hover{
+  color:#3a8dde;
+}
+
+nav ul li::after{
+  content:"";
+  width:0;
+  height:2px;
+  background:#3a8dde;
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  transition:0.3s;
+}
+
+nav ul li:hover::after{
+  width:100%;
+}
+
+.search-box{
+  background:#f1f5ff;
+  padding:8px 14px;
+  border-radius:30px;
+  display:flex;
+  align-items:center;
+  border:1px solid #d6e4ff;
+  transition:0.3s;
+}
+
+.search-box:hover{
+  border:1px solid #3a8dde;
+  box-shadow:0px 4px 12px rgba(58,141,222,0.2);
+}
+
+.search-box input{
+  border:none;
+  background:none;
+  outline:none;
+  color:#4a5970;
+}
+
+/* HERO SECTION */
+.hero{
+  margin:40px auto;
+  width:90%;
+  background:linear-gradient(to right, #ffb27d, #ff8c4a);
+  border-radius:18px;
+  padding:70px 70px;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  overflow:hidden;
+  position:relative;
+}
+
+.hero::after{
+  content:"";
+  width:380px;
+  height:380px;
+  background:#ffffff30;
+  border-radius:50%;
+  position:absolute;
+  right:-60px;
+  bottom:-60px;
+}
+
+.hero h3{
+  letter-spacing:2px;
+  opacity:0.9;
+  font-weight:400;
+}
+
+.hero h1{
+  font-size:58px;
+  margin:10px 0;
+  letter-spacing:3px;
+  font-weight:700;
+}
+
+.hero p{
+  width:75%;
+  margin:10px 0 30px 0;
+  line-height:24px;
+  opacity:0.95;
+}
+
+.hero button{
+  padding:13px 28px;
+  border:none;
+  background:#3ad69d;
+  color:white;
+  font-weight:bold;
+  border-radius:30px;
+  cursor:pointer;
+  letter-spacing:1px;
+  box-shadow:0 8px 22px rgba(0,0,0,0.25);
+  transition:0.3s;
+}
+
+.hero button:hover{
+  transform:translateY(-3px);
+  background:#25a373;
+}
+
+.hero img{
+  width:430px;
+  transform:rotate(-10deg);
+  transition:0.5s;
+}
+
+.hero img:hover{
+  transform:rotate(-4deg) scale(1.06);
+}
+
+/* FEATURE SECTION */
+.section-title{
+  width:90%;
+  margin:40px auto 10px auto;
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:1px;
+  color:#25324a;
+}
+
+.tabs{
+  width:90%;
+  margin:auto;
+  display:flex;
+  gap:25px;
+  font-size:14px;
+  cursor:pointer;
+  font-weight:600;
+  color:#6b7c93;
+}
+
+.tabs p{
+  transition:0.3s;
+}
+
+.tabs p:hover{
+  color:#3a8dde;
+  transform:scale(1.05);
+}
+
+.product-container{
+  width:90%;
+  margin:35px auto 70px auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+}
+
+.product{
+  background:#ffffff;
+  padding:15px;
+  border-radius:14px;
+  box-shadow:0 10px 35px rgba(0,0,0,0.08);
+  transition:0.3s;
+  position:relative;
+}
+
+.product:hover{
+  transform:translateY(-6px);
+  box-shadow:0 18px 40px rgba(0,0,0,0.12);
+}
+
+.product img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.tag{
+  background:#34d179;
+  color:white;
+  width:max-content;
+  padding:6px 11px;
+  border-radius:8px;
+  font-size:12px;
+  margin-bottom:8px;
+  font-weight:600;
+}
+
+.discount{
+  background:#ff5c60;
+}
+
+/* Product Text */
+.product h4{
+  margin-top:12px;
+  font-size:16px;
+  color:#25324a;
+  font-weight:600;
+}
+
+.price{
+  display:flex;
+  justify-content:space-between;
+  margin-top:8px;
+  font-weight:bold;
+  align-items:center;
+}
+
+.price span:first-child{
+  color:#2b3953;
+}
+
+.price span:last-child{
+  color:#ffb400;
+  font-size:18px;
+}
+
+/* ================= CTA SECTION ================= */
+.cta{
+  width:90%;
+  margin:80px auto;
+  background:linear-gradient(135deg,#FEE6E3,#FDF3C6,#C9F5FF);
+  border-radius:22px;
+  padding:55px 65px;
+  color:#3a3a3a;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:45px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.08);
+  border:1px solid #ffffffa8;
+}
+
+.cta-content h2{
+  font-size:36px;
+  margin-bottom:12px;
+  letter-spacing:0.5px;
+  font-weight:800;
+  color:#2d6cdf;
+}
+
+.cta-content p{
+  margin-bottom:22px;
+  width:85%;
+  line-height:24px;
+  color:#555;
+  font-size:15px;
+}
+
+.cta-content button{
+  padding:13px 30px;
+  border:none;
+  border-radius:32px;
+  background:#2d6cdf;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 15px 30px rgba(45,108,223,0.35);
+  letter-spacing:0.5px;
+}
+
+.cta-content button:hover{
+  transform:translateY(-3px) scale(1.03);
+  background:#1c55b9;
+}
+
+.cta img{
+  width:340px;
+  filter:drop-shadow(0 12px 25px rgba(0,0,0,0.35));
+}
+
+/* responsive */
+@media(max-width:900px){
+  .cta{
+    flex-direction:column;
+    text-align:center;
+  }
+  .cta-content p{
+    width:100%;
+  }
+  .cta img{
+    width:270px;
+  }
+}
+
+
+
+/* ================= FOOTER ================= */
+.footer{
+  width:100%;
+  background:#f7fbff;
+  margin-top:60px;
+  padding:60px 0 25px 0;
+  border-top:2px solid #e4f1ff;
+}
+
+.footer-container{
+  width:90%;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:50px;
+}
+
+.footer-box h3{
+  margin-bottom:12px;
+  font-size:17px;
+  color:#2d6cdf;
+  letter-spacing:0.5px;
+}
+
+.footer-box p{
+  color:#555;
+  font-size:14px;
+  line-height:20px;
+}
+
+.footer-box a{
+  display:block;
+  text-decoration:none;
+  color:#666;
+  margin:7px 0;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.footer-box a:hover{
+  color:#2d6cdf;
+  transform:translateX(6px);
+}
+
+.icons span{
+  font-size:23px;
+  margin-right:12px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.icons span:hover{
+  transform:scale(1.2);
+}
+
+.credit{
+  text-align:center;
+  margin-top:35px;
+  color:#666;
+  font-size:14px;
+  letter-spacing:0.5px;
+}
+
+/* responsive */
+@media(max-width:900px){
+  .footer-container{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px){
+  .footer-container{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SKYTHEME</div>
+
+ <nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+
+  <div class="search-box">
+    <input type="text" placeholder="Search Product...">
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h3>December 2025-26</h3>
+    <h4>NIKE SB DUNK LOW PRO</h4>
+    <h1>SUBA</h1>
+    <p>
+      Skate sneakers something that youre going go to rip the East Coast roots
+      was more than weight. The performance of
+      new Nike Dunks is highly amazing!
+    </p>
+    <button>PURCHASE NOW</button>
+  </div>
+
+  <img src="img-new.png">
+</section>
+
+<!-- FEATURE PRODUCTS -->
+<p class="section-title">FEATURE PRODUCTS</p>
+
+<div class="tabs">
+  <p style="color:#00c4ff;">ALL</p>
+  <p>NIKE</p>
+  <p>ADIDAS</p>
+  <p>MEN</p>
+  <p>WOMEN</p>
+  <p>KIDS</p>
+</div>
+
+<div class="product-container">
+
+  <!-- SAME YOUR PRODUCTS — NOT CHANGED -->
+  <!-- (Only CSS improved so your structure stays same) -->
+
+  <div class="product">
+    <span class="tag">New</span>
+    <img src="img-1.jpg">
+    <h4>Air Jordan 7 Retro</h4>
+    <div class="price">
+      <span>$130</span>
+      <span>⭐⭐⭐⭐⭐</span>
+    </div>
+  </div>
+
+  <div class="product">
+    <span class="tag discount">-35%</span>
+    <img src="img-2.jpg">
+    <h4>Air Jordan 7 Retro</h4>
+    <div class="price">
+      <span>$200</span>
+      <span>⭐⭐⭐⭐⭐</span>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="img-3.jpg">
+    <h4>Air Jordan 7 Retro</h4>
+    <div class="price">
+      <span>$190</span>
+      <span>⭐⭐⭐⭐⭐</span>
+    </div>
+  </div>
+
+  <div class="product">
+    <span class="tag discount">-30%</span>
+    <img src="img-5.jpg">
+    <h4>Air Jordan 7 Retro</h4>
+    <div class="price">
+      <span>$180</span>
+      <span>⭐⭐⭐⭐⭐</span>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="img-6.jpg">
+    <h4>Air Jordan 7 Retro</h4>
+    <div class="price">
+      <span>$220</span>
+      <span>⭐⭐⭐⭐⭐</span>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="img-7.jpg">
+    <h4>Air Jordan 7 Retro</h4>
+    <div class="price">
+      <span>$150</span>
+      <span>⭐⭐⭐⭐⭐</span>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="img-8.jpg">
+    <h4>Air Jordan 7 Retro</h4>
+    <div class="price">
+      <span>$240</span>
+      <span>⭐⭐⭐⭐⭐</span>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="img-9.jpg">
+    <h4>Air Jordan 7 Retro</h4>
+    <div class="price">
+      <span>$160</span>
+      <span>⭐⭐⭐⭐⭐</span>
+    </div>
+  </div>
+
+</div>
+
+<section class="cta">
+  <div class="cta-content">
+    <h2>Step Into Style Today 👟</h2>
+    <p>Get the latest sneaker collections, exclusive offers, and early access to new drops.</p>
+    <button>Shop Now</button>
+  </div>
+  <img src="img-7-removebg-preview.png">
+</section>
+
+
+<footer>
+    <footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-box">
+      <h3>SHOES HUB</h3>
+      <p>Your ultimate destination for premium sneakers with comfort, style & performance.</p>
+    </div>
+
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <a href="#">Home</a>
+      <a href="#">Shop</a>
+      <a href="#">Contact</a>
+      <a href="#">About</a>
+    </div>
+
+    <div class="footer-box">
+      <h3>Support</h3>
+      <a href="#">FAQs</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Terms & Conditions</a>
+    </div>
+
+    <div class="footer-box">
+      <h3>Follow Us</h3>
+      <div class="icons">
+        <span>🌐</span>
+        <span>📘</span>
+        <span>📸</span>
+        <span>🐦</span>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="credit">© 2025 Shoes Hub | All Rights Reserved</p>
+</footer>
+
+</footer>
+
+</body>
+</html>
